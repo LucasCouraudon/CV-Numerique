@@ -22,6 +22,7 @@
 </nav>
 
 <section class="visuel-hero">
+    <div id="storm-lightning-layer" class="orage-eclairs-layer" aria-hidden="true"></div>
     <div class="disposition-titre-hero">
         <div class="cote-profil">
             <div class="forme-rouge"></div>
@@ -110,8 +111,6 @@
 
 <section class="section-vitrine">
     <h2 class="titre-recapitulatif">RÉCAP PROJET</h2>
-    
-    <!-- Alimenté automatiquement par src/main.ts depuis projects.data.ts -->
     <div class="conteneur-projets-statique" id="featuredProjectsContainer"></div>
 
     <div class="action-page-projets">
@@ -124,10 +123,20 @@
         <a href="https://www.linkedin.com/in/lucas-couraudon-b217b035a/" target="_blank" rel="noopener noreferrer">
             <i class="fab fa-linkedin"></i> LINKEDIN
         </a>
-        <a href="mailto:contact@lucascouraudon.fr"><i class="fas fa-envelope"></i> EMAIL</a>
+        <a href="mailto:contact@lucascouraudon.fr">
+            <i class="fas fa-envelope"></i> EMAIL
+        </a>
         <a href="docs/CV-CouraudonLucas.pdf" download>
             <i class="fas fa-file-pdf"></i> CV PDF
         </a>
+    </div>
+
+    <div class="footer-legal">
+        <span>© <span id="currentYear">2026</span> Lucas Couraudon — Tous droits réservés</span>
+        <span class="separateur-legal" aria-hidden="true">•</span>
+        <button type="button" class="lien-mentions-legales" data-open-legal>
+            Mentions légales
+        </button>
     </div>
 </footer>
 

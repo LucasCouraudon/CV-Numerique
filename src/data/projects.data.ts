@@ -1,10 +1,5 @@
 import { Project } from '../types/project.types';
 
-/**
- * SOURCE DE VÉRITÉ UNIQUE (DRY)
- * Pour ajouter un projet : insère simplement un objet ci-dessous.
- * La numérotation (01, 02...), les filtres, la modale et le récap d'accueil se mettent à jour automatiquement.
- */
 export const PROJECTS_DATA: readonly Project[] = [
   {
     id: 'riscv-emulator',
@@ -16,11 +11,16 @@ export const PROJECTS_DATA: readonly Project[] = [
       "Développement d'un émulateur d'ordinateur basé sur l'architecture RISC-V 32 bits (jeu d'instructions RV32I) en C# / .NET. Implémentation du décodeur binaire, du désassembleur complet (formats R, I, S, SB, U, UJ) et simulation des registres, de l'UAL et de la mémoire RAM.",
     badges: ['SAÉ S5', 'C# / .NET', 'RISC-V', 'Bas-niveau'],
     filterTags: ['c#', 'sae', 'bas-niveau', 'en-cours'],
-    images: ['img/Riscv_Shots1.webp'],
+    images: [
+      'img/Riscv_Shots1.webp',
+      'img/Riscv_Shots2.webp',
+      'img/Riscv_Shots3.webp',
+      'img/Riscv_Shots4.webp'
+    ],
     links: [
       {
         label: 'CODE',
-        url: 'https://gitlab.univ-lille.fr/lucas.couraudon.etu',
+        url: 'https://gitlab.univ-lille.fr/mathieu.poumaere.etu/emulateur',
         iconClass: 'fab fa-gitlab'
       }
     ],
@@ -47,11 +47,16 @@ export const PROJECTS_DATA: readonly Project[] = [
       "Conception d'un framework web multi-utilisateurs générique de prise de rendez-vous (type Doctolib). Architecture pilotée par paramètres métiers permettant d'appliquer dynamiquement des contraintes de capacité et de créneaux selon le domaine d'activité.",
     badges: ['SAÉ S5 Binôme', 'Java / Jakarta EE', 'PostgreSQL'],
     filterTags: ['java', 'web', 'sql', 'sae', 'en-cours'],
-    images: ['img/Calendar_Shots1.webp'],
+    images: [
+      'img/Calendar_Shots1.webp',
+      'img/Calendar_Shots2.webp',
+      'img/Calendar_Shots3.webp',
+      'img/Calendar_Shots4.webp'
+    ],
     links: [
       {
         label: 'CODE',
-        url: 'https://gitlab.univ-lille.fr/lucas.couraudon.etu',
+        url: 'https://gitlab.univ-lille.fr/lucas.couraudon.etu/sae-rendezvous',
         iconClass: 'fab fa-gitlab'
       }
     ],
@@ -70,33 +75,43 @@ export const PROJECTS_DATA: readonly Project[] = [
   },
   {
     id: 'stage-erasmus-uniwa',
-    title: 'Stage Erasmus+ — Pôle Informatique UNIWA',
-    shortTitle: 'STAGE ERASMUS+ UNIWA',
+    title: 'Stage Erasmus+ — ElectreTool (UNIWA)',
+    shortTitle: 'ELECTRETOOL — UNIWA',
     status: 'completed',
     featured: true,
     summary:
-      "Immersion professionnelle de 3 mois au sein du pôle informatique de l'University of West Attica (Athènes, Grèce). Conception, développement et intégration de solutions numériques dans un environnement académique et technique 100 % anglophone.",
-    badges: ['Stage Erasmus+', 'UNIWA Grèce', 'Anglais B2', 'Web / Linux'],
-    filterTags: ['web', 'linux', 'international'],
-    images: ['img/Uniwa_Shots1.webp'],
+      "Immersion professionnelle de 3 mois au sein du pôle informatique de l'University of West Attica (Athènes, Grèce). Conception et développement d'ElectreTool, une application web d'aide à la décision multicritère réalisée dans un environnement académique et technique 100 % anglophone.",
+    badges: ['Stage Erasmus+', 'UNIWA Grèce', 'Anglais B2', 'Web'],
+    filterTags: ['web', 'international'],
+    images: [
+      'img/Uniwa_Shots1.webp',
+      'img/Uniwa_Shots2.webp',
+      'img/Uniwa_Shots3.webp',
+      'img/Uniwa_Shots4.webp'
+    ],
     links: [
       {
-        label: 'PARCOURS',
-        url: 'parcours.html',
-        iconClass: 'fas fa-graduation-cap'
+        label: 'SITE',
+        url: 'https://lucascouraudon.github.io/ElectreTool/',
+        iconClass: 'fas fa-external-link-alt'
+      },
+      {
+        label: 'CODE',
+        url: 'https://github.com/LucasCouraudon/ElectreTool',
+        iconClass: 'fab fa-github'
       }
     ],
     reflection: {
       context: 'Stage International Erasmus+ — Athènes, Grèce (Avril - Juin 2026)',
-      role: 'Stagiaire Développeur & Support IT',
-      hardSkills: ['Développement Web', 'Environnement Linux', 'Documentation technique', 'Anglais professionnel'],
+      role: 'Stagiaire Développeur Web',
+      hardSkills: ['Développement Web', 'Aide à la décision (ELECTRE)', 'Documentation technique', 'Anglais professionnel'],
       softSkills: ['Adaptabilité interculturelle', 'Autonomie complète', 'Communication internationale'],
       difficulty:
-        "Intégrer rapidement une équipe technique internationale et collaborer quotidiennement en anglais sur des besoins métier.",
+        "Traduire une méthode d'analyse multicritère en une interface web claire et interactive tout en collaborant quotidiennement en anglais.",
       solution:
-        "Échanges réguliers avec les encadrants et étudiants internationaux, structuration méthodique des livrables et montée en compétence autonome.",
+        "Structuration modulaire de l'interface ElectreTool, échanges réguliers avec les encadrants de l'UNIWA et rédaction de la documentation en anglais.",
       takeaway:
-        'Aisance professionnelle en anglais technique et capacité à évoluer efficacement à l’international.'
+        'Aisance professionnelle en anglais technique et réalisation complète d’un outil métier à l’international.'
     }
   },
   {

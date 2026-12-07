@@ -1,8 +1,10 @@
 import { PROJECTS_DATA } from './data/projects.data';
 import { ProjectFilterService } from './services/ProjectFilterService';
 import { FilterCriteria } from './types/project.types';
+import { LegalModalController } from './ui/LegalModalController';
 import { ProjectCardRenderer } from './ui/ProjectCardRenderer';
 import { ProjectModalController } from './ui/ProjectModalController';
+import { StormLightningController } from './ui/StormLightningController';
 
 /**
  * COMPOSITION ROOT (DIP)
@@ -11,13 +13,19 @@ import { ProjectModalController } from './ui/ProjectModalController';
 class PortfolioApplication {
   private readonly filterService: ProjectFilterService;
   private readonly cardRenderer: ProjectCardRenderer;
+  private readonly legalModalController: LegalModalController;
+  private readonly stormController: StormLightningController;
 
   constructor() {
     this.filterService = new ProjectFilterService(PROJECTS_DATA);
     this.cardRenderer = new ProjectCardRenderer();
+    this.legalModalController = new LegalModalController();
+    this.stormController = new StormLightningController();
   }
 
   public init(): void {
+    this.legalModalController.init();
+    this.stormController.init();
     this.initFeaturedProjects();
     this.initProjectsExplorer();
   }
