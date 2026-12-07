@@ -1,12 +1,14 @@
 :root {
     /* PALETTE DES 3 COULEURS */
-    --c1-fond: #0a0d14;                      /* 1. Fond Ardoise Sombre */
-    --c2-neutre-texte: #f3f4f6;              /* 2. Blanc / Gris clair pour structure & texte */
-    --c2-neutre-secondaire: #9ca3af;         /* 2b. Gris moyen */
+    --c1-fond: #0a0d14;
+    --c2-neutre-texte: #f3f4f6;
+    --c2-neutre-h3: #cbd5e1;                 /* Gris perle doux pour h3 (évite l'éblouissement) */
+    --c2-neutre-secondaire: #9ca3af;
     --c2-fond-carte: rgba(255, 255, 255, 0.03);
     --c2-bordure: rgba(255, 255, 255, 0.1);
     
-    --c3-accent-violet: #8b5cf6;             /* 3. L'UNIQUE Violet (Accentuation) */
+    --c3-accent-violet: #8b5cf6;
+    --c3-accent-violet-doux: #c4b5fd;
     
     --police-titre: 'Anton', sans-serif;
     --police-corps: 'Inter', sans-serif;
@@ -27,7 +29,47 @@ body {
     overflow-x: hidden;
 }
 
-/* --- NAVIGATION GLASSMORPHISM NEUTRE --- */
+/* --- STYLE GLOBAL DES H3 (LISIBLE ET REPOSANT) --- */
+h3 {
+    font-family: var(--police-corps);
+    font-weight: 700;
+    color: var(--c2-neutre-h3);
+    letter-spacing: 0.04em;
+    line-height: 1.35;
+}
+
+/* --- BADGE PROJET EN COURS --- */
+.badge-statut.en-cours {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--police-technique);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(139, 92, 246, 0.16);
+    color: var(--c3-accent-violet-doux);
+    border: 1px solid rgba(139, 92, 246, 0.45);
+    white-space: nowrap;
+}
+
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--c3-accent-violet);
+    box-shadow: 0 0 8px var(--c3-accent-violet);
+    animation: pulseStatus 1.8s ease-in-out infinite;
+}
+
+@keyframes pulseStatus {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+/* --- NAVIGATION GLASSMORPHISM --- */
 .barre-navigation {
     position: fixed;
     top: 0;
@@ -68,7 +110,7 @@ body {
     border-radius: 20px;
 }
 
-/* --- HEADERS SOBRES --- */
+/* --- HEADERS --- */
 .entete-page {
     padding-top: 140px;
     text-align: center;
@@ -91,7 +133,7 @@ body {
     text-transform: uppercase;
 }
 
-/* --- TERMINAL STYLE DARK SLATE --- */
+/* --- TERMINAL --- */
 .fenetre-terminal {
     width: 100%;
     background: #111520;
@@ -136,26 +178,25 @@ body {
     font-weight: bold;
 }
 
-/* --- DÉTAILS & COMPETENCES --- */
+/* --- DÉTAILS & COMPÉTENCES --- */
 .bloc-detail h3 {
-    font-family: var(--police-titre);
-    font-size: 1.3rem;
-    margin-bottom: 20px;
-    color: var(--c2-neutre-texte);
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    color: var(--c3-accent-violet-doux);
     border-bottom: 1px solid var(--c2-bordure);
     padding-bottom: 8px;
-    letter-spacing: 1px;
 }
 
 .liste-logiciels {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
     gap: 12px;
 }
 
 .item-logiciel {
     font-family: var(--police-technique);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -175,11 +216,11 @@ body {
 .item-logiciel i {
     color: var(--c3-accent-violet);
     font-size: 1.1rem;
-    width: 25px;
+    width: 24px;
     text-align: center;
 }
 
-/* --- FOOTER MINIMALISTE --- */
+/* --- FOOTER --- */
 .pied-page-minimal {
     border-top: 1px solid var(--c2-bordure);
     background: var(--c1-fond);

@@ -1,3 +1,4 @@
+/* --- HERO : VRAIS NUAGES TEXTURÉS ET ÉCLAIRS INTRA-NUAGEUX --- */
 .visuel-hero {
     position: relative;
     height: 100vh;
@@ -45,7 +46,6 @@
     z-index: 2;
 }
 
-
 @keyframes deplacementNuages {
     0% { transform: scale(1) translate(0, 0); }
     100% { transform: scale(1.08) translate(-15px, -10px); }
@@ -79,6 +79,7 @@
     64% { opacity: 0.9; }
     67% { opacity: 0; }
 }
+
 .disposition-titre-hero {
     display: flex;
     align-items: center;
@@ -87,7 +88,6 @@
     margin-bottom: 25px;
 }
 
-/* Zone bloc pour contenir le carré + personnage à gauche du titre */
 .cote-profil {
     position: relative;
     width: 200px;
@@ -95,7 +95,6 @@
     flex-shrink: 0;
 }
 
-/* Le carré sombre translucide */
 .forme-rouge {
     position: absolute;
     left: 0;
@@ -113,12 +112,11 @@
     z-index: 1;
 }
 
-/* Le personnage centré sur le carré et posé sur le bord supérieur */
 .photo-profil-gauche {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    bottom: 35px; /* Ajuste l'assise pour caler les fesses sur le haut du carré */
+    bottom: 35px;
     height: 280px;
     width: auto;
     object-fit: contain;
@@ -193,12 +191,12 @@
 
 .bloc-detail-secondaire { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 25px; }
 .colonne-info h3 { 
-    font-family: var(--police-titre); 
-    font-size: 1.2rem; 
+    font-size: 0.95rem;
+    text-transform: uppercase;
     margin-bottom: 15px; 
-    color: var(--c2-neutre-texte); 
+    color: var(--c3-accent-violet-doux); 
     border-bottom: 1px solid var(--c2-bordure); 
-    padding-bottom: 5px; 
+    padding-bottom: 8px; 
 }
 .colonne-info p { font-size: 0.88rem; color: var(--c2-neutre-secondaire); margin-bottom: 8px; }
 
@@ -217,6 +215,10 @@
     transition: border-color 0.3s ease;
 }
 
+.element-vitrine.vitrine-en-cours {
+    border-color: rgba(139, 92, 246, 0.4);
+}
+
 .element-vitrine:hover {
     border-color: var(--c3-accent-violet);
 }
@@ -230,7 +232,7 @@
     left: 0; 
     width: 100%; 
     height: 100%; 
-    background: linear-gradient(to top, rgba(10, 13, 20, 0.95) 40%, transparent); 
+    background: linear-gradient(to top, rgba(10, 13, 20, 0.96) 45%, transparent); 
     display: flex; 
     flex-direction: column; 
     justify-content: flex-end; 
@@ -238,10 +240,10 @@
     transition: 0.35s ease-out; 
 }
 .element-vitrine:hover .infos-survol { bottom: 0; }
-.entete-survol { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; }
-.entete-survol h3 { font-family: var(--police-titre); font-size: 1.4rem; text-align: left; }
-.badges-survol { display: flex; gap: 8px; margin-bottom: 15px; }
-.badges-survol span { 
+.entete-survol { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.entete-survol h3 { font-size: 1.05rem; text-align: left; color: var(--c2-neutre-texte); }
+.badges-survol { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 15px; }
+.badges-survol > span:not(.badge-statut) { 
     font-family: var(--police-technique); 
     font-size: 0.65rem; 
     padding: 3px 8px; 
@@ -281,7 +283,10 @@
 }
 
 @media (max-width: 768px) {
-    .disposition-titre-hero { flex-direction: column; gap: 20px; }
+    .disposition-titre-hero { flex-direction: column; gap: 25px; }
+    .cote-profil { width: 160px; height: 180px; }
+    .forme-rouge { width: 160px; height: 160px; }
+    .photo-profil-gauche { height: 220px; bottom: 25px; }
     .conteneur-a-propos { flex-direction: column; }
     .titre-section-a-propos { font-size: 2.5rem; }
     .bloc-detail-secondaire { grid-template-columns: 1fr; }

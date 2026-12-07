@@ -21,16 +21,16 @@
 }
 
 .item-parcours h3 {
-    font-family: var(--police-titre);
-    font-size: 1.35rem;
-    color: var(--c2-neutre-texte);
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: var(--c2-neutre-h3);
     margin-bottom: 6px;
 }
 
 .institution {
     font-family: var(--police-technique);
     font-size: 0.82rem;
-    color: var(--c2-neutre-secondaire);
+    color: var(--c3-accent-violet-doux);
     margin-bottom: 10px;
 }
 
@@ -66,9 +66,26 @@
     border-radius: 8px;
 }
 
+.entete-carte {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.entete-carte h3 {
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    color: var(--c2-neutre-h3);
+}
+
+.numero-projet {
+    color: var(--c3-accent-violet);
+}
+
 .grille-experiences {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 25px;
 }
 
@@ -93,15 +110,16 @@
 
 .tag-job {
     font-family: var(--police-technique);
-    font-size: 0.75rem;
-    color: var(--c3-accent-violet);
+    font-size: 0.72rem;
+    color: var(--c3-accent-violet-doux);
     margin-bottom: 4px;
 }
 
 .detail-exp h4 {
-    font-family: var(--police-titre);
-    font-size: 1.3rem;
-    color: var(--c2-neutre-texte);
+    font-family: var(--police-corps);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--c2-neutre-h3);
 }
 
 .meta-exp {
@@ -133,4 +151,5 @@
     .section-contenu-parcours { padding: 40px 5%; gap: 30px; }
     .grille-parcours { grid-template-columns: 1fr; }
     .grille-experiences { grid-template-columns: 1fr; }
+    .carte-projet { padding: 24px; }
 }

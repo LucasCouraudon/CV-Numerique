@@ -17,11 +17,18 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: border-color 0.3s ease;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Mise en avant sobre des projets En cours */
+.element-vitrine-detail.projet-en-cours {
+    border-color: rgba(139, 92, 246, 0.45);
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.08);
 }
 
 .element-vitrine-detail:hover {
     border-color: var(--c3-accent-violet);
+    transform: translateY(-4px);
 }
 
 .element-vitrine-detail .galerie-sacadee { 
@@ -34,8 +41,8 @@
 .element-vitrine-detail:hover .image-capture { opacity: 1; }
 
 .corps-projet-detail { padding: 22px; display: flex; flex-direction: column; gap: 14px; flex-grow: 1; }
-.entete-projet { display: flex; align-items: center; gap: 12px; }
-.entete-projet h3 { font-family: var(--police-titre); font-size: 1.3rem; color: var(--c2-neutre-texte); }
+.entete-projet { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.entete-projet h3 { font-size: 1.05rem; color: var(--c2-neutre-h3); flex: 1; }
 .numero-projet { font-family: var(--police-technique); color: var(--c3-accent-violet); font-weight: bold; }
 
 .badges-projet { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -52,26 +59,38 @@
 .corps-projet-detail p { font-size: 0.86rem; color: var(--c2-neutre-secondaire); line-height: 1.6; flex-grow: 1; }
 
 .liens-projet-boutons { display: flex; gap: 10px; margin-top: 10px; }
-.liens-projet-boutons a { 
+.liens-projet-boutons a,
+.btn-details-modal { 
     flex: 1; 
     text-align: center; 
     font-family: var(--police-titre); 
     font-size: 0.8rem; 
+    letter-spacing: 0.05em;
     color: var(--c2-neutre-secondaire); 
+    background: transparent;
     text-decoration: none; 
     padding: 8px; 
     border: 1px solid var(--c2-bordure); 
     border-radius: 4px;
+    cursor: pointer;
     transition: all 0.25s ease; 
 }
 
-.liens-projet-boutons a:hover { 
+.liens-projet-boutons a:hover,
+.btn-details-modal:hover { 
     background: var(--c3-accent-violet); 
     color: #ffffff; 
     border-color: var(--c3-accent-violet); 
 }
 
-/* --- RECHERCHE ET RECHERCHE PAR TAGS --- */
+.message-aucun-projet {
+    text-align: center;
+    font-family: var(--police-technique);
+    color: var(--c2-neutre-secondaire);
+    padding: 40px 0;
+}
+
+/* --- RECHERCHE ET TAGS --- */
 .portfolio-filtres-container {
     max-width: 1250px;
     margin: 0 auto 40px auto;
@@ -138,9 +157,7 @@
     border-color: var(--c3-accent-violet);
 }
 
-.element-vitrine-detail.cache { display: none; }
-
-/* MODAL */
+/* --- MODALE TERMINAL --- */
 .modal {
     display: none;
     position: fixed;
@@ -150,15 +167,29 @@
     width: 100%;
     height: 100%;
     backdrop-filter: blur(8px);
-    background: rgba(10, 13, 20, 0.8);
+    background: rgba(10, 13, 20, 0.82);
     justify-content: center;
     align-items: center;
     padding: 20px;
 }
 
 .modal-content {
-    max-width: 680px;
+    max-width: 700px;
     width: 100%;
+}
+
+.liste-analyse-modale {
+    list-style: none;
+    padding-left: 18px;
+    color: var(--c2-neutre-secondaire);
+}
+
+.liste-analyse-modale li {
+    margin-bottom: 8px;
+}
+
+.liste-analyse-modale strong {
+    color: var(--c2-neutre-texte);
 }
 
 .close-icon {
@@ -168,3 +199,9 @@
 }
 
 .close-icon:hover { color: var(--c3-accent-violet); }
+
+@media (max-width: 768px) {
+    .portfolio-filtres-container { padding: 0 5%; }
+    .section-contenu-projets { padding: 40px 5%; }
+    .grille-projets-tuiles { grid-template-columns: 1fr; }
+}
