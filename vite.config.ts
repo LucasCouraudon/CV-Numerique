@@ -1,15 +1,15 @@
-import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+import { resolve } from 'path';
 
 export default defineConfig({
-  base: '/',
   build: {
     rollupOptions: {
       input: {
-        main: fileURLToPath(new URL('./index.html', import.meta.url)),
-        projets: fileURLToPath(new URL('./projets.html', import.meta.url)),
-        parcours: fileURLToPath(new URL('./parcours.html', import.meta.url))
-      }
-    }
-  }
+        main: resolve(__dirname, 'index.html'),
+        projets: resolve(__dirname, 'projets.html'),
+        parcours: resolve(__dirname, 'parcours.html'),
+        cv: resolve(__dirname, 'cv.html'),
+      },
+    },
+  },
 });
