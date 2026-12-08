@@ -20,6 +20,16 @@
     transition: border-color 0.3s ease, transform 0.3s ease;
 }
 
+/* Espacement entre le sous-titre technique et la barre de recherche */
+.entete-page {
+    padding-bottom: 45px;
+}
+
+.sous-titre-technique {
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
 /* Mise en avant sobre des projets En cours */
 .element-vitrine-detail.projet-en-cours {
     border-color: rgba(139, 92, 246, 0.45);
