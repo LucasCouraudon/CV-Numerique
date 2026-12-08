@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Lucas Couraudon | Portfolio 2026</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/cv.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="barre-navigation">
+    <div class="liens-navigation">
+        <a href="index.html">PROFIL</a>
+        <a href="projets.html">PROJETS</a>
+        <a href="parcours.html">PARCOURS</a>
+        <a href="mailto:contact@lucascouraudon.fr">CONTACT</a>
+        <a href="cv.html" class="actif">CV</a>
+    </div>
+</nav>
+
+<main class="section-cv">
+    <!-- BARRE D'ACTIONS (MASQUÉE À L'IMPRESSION) -->
+    <div class="cv-actions-bar">
+        <label class="switch-encre" for="cvThemeToggle">
+            <input type="checkbox" id="cvThemeToggle" role="switch" aria-checked="false">
+            <span class="switch-slider" aria-hidden="true"></span>
+            <span class="switch-label">
+                <i class="fas fa-droplet-slash"></i> Mode économie d'encre (fond clair)
+            </span>
+        </label>
+
+        <button type="button" id="cvDownloadBtn" class="bouton-telecharger-cv">
+            <i class="fas fa-download"></i> TÉLÉCHARGER LE CV (PDF)
+        </button>
+    </div>
+
+    <!-- FEUILLE A4 DU CV -->
+    <article id="cvSheet" class="page-a4">
+        <!-- EN-TÊTE -->
+        <header class="cv-header">
+            <div class="avatar-ring">
+                <img src="img/pdp.webp" alt="Lucas Couraudon" onerror="this.style.display='none'">
+            </div>
+            <div class="header-info">
+                <h1>LUCAS COURAUDON</h1>
+                <p class="header-role has-prompt">RECHERCHE DE STAGE | BUT INFORMATIQUE (3ÈME ANNÉE — PARCOURS A)</p>
+                <div class="header-contact">
+                    <span><strong>Email :</strong> <a href="mailto:contact@lucascouraudon.fr" class="cv-link">contact@lucascouraudon.fr</a></span>
+                    <span aria-hidden="true">•</span>
+                    <span><strong>Ville :</strong> Lille, France</span>
+                    <span aria-hidden="true">•</span>
+                    <span><strong>Portfolio :</strong> <a href="https://lucascouraudon.fr" target="_blank" rel="noopener noreferrer" class="cv-link">lucascouraudon.fr</a></span>
+                    <span aria-hidden="true">•</span>
+                    <span><strong>LinkedIn :</strong> <a href="https://www.linkedin.com/in/lucas-couraudon-b217b035a/" target="_blank" rel="noopener noreferrer" class="cv-link">in/lucas-couraudon</a></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- GRILLE 2 COLONNES -->
+        <div class="cv-grid">
+            <!-- COLONNE GAUCHE -->
+            <div class="col">
+                <section class="terminal" aria-labelledby="sec-profil">
+                    <div class="terminal-bar">
+                        <span class="dot violet"></span><span class="dot"></span><span class="dot"></span>
+                        <h2 id="sec-profil" class="terminal-title">PROFIL <span class="file-tag">// system_status.log</span></h2>
+                    </div>
+                    <div class="terminal-body">
+                        <p class="has-prompt">Étudiant motivé de <span class="highlight">20 ans</span> en <span class="highlight">3ème année de BUT Informatique (Parcours A)</span> à l'IUT de Lille et titulaire du <span class="highlight">DUT Informatique</span>. Passionné par le développement applicatif et l'architecture logicielle, je recherche activement un <span class="highlight">stage</span> pour mettre mes compétences techniques et mon expérience internationale au service d'une équipe innovante.</p>
+                    </div>
+                </section>
+
+                <section class="terminal" aria-labelledby="sec-experiences">
+                    <div class="terminal-bar">
+                        <span class="dot violet"></span><span class="dot"></span><span class="dot"></span>
+                        <h2 id="sec-experiences" class="terminal-title">EXPÉRIENCES PROFESSIONNELLES <span class="file-tag">// history.log</span></h2>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="entry">
+                            <h3 class="entry-title">STAGE ERASMUS+ — UNIVERSITY OF WEST ATTICA (UNIWA)</h3>
+                            <p class="entry-meta">Athènes, Grèce | Avril 2026 – Juin 2026 (3 mois)</p>
+                            <p>Immersion en pôle informatique universitaire (environnement 100 % anglophone). Conception et développement de l'application web d'aide à la décision <span class="highlight">ElectreTool</span>, rédaction technique en anglais et collaboration internationale.</p>
+                        </div>
+
+                        <div class="entry">
+                            <h3 class="entry-title">CDI EMPLOYÉ POLYVALENT — BURGER KING</h3>
+                            <p class="entry-meta">Lezennes | Novembre 2024 – Juin 2025 (8 mois)</p>
+                            <p>Distinction <span class="highlight">« Employé du mois »</span>. Gestion des priorités et des délais sous pression, réactivité face aux imprévus et travail d'équipe rigoureux en flux tendu.</p>
+                        </div>
+
+                        <div class="entry">
+                            <h3 class="entry-title">MISSIONS BÉNÉVOLES — COMMUNES DE PETIT-CAUX</h3>
+                            <p class="entry-meta">Normandie | Été 2023</p>
+                            <p>Renforcement du sens de la communication, prise d'initiatives et résolution de problèmes dans des contextes variés (animation, logistique).</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="terminal grow" aria-labelledby="sec-projets">
+                    <div class="terminal-bar">
+                        <span class="dot violet"></span><span class="dot"></span><span class="dot"></span>
+                        <h2 id="sec-projets" class="terminal-title">PROJETS TECHNIQUES <span class="file-tag">// featured_projects.exe</span></h2>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="entry">
+                            <h3 class="entry-title">ÉMULATEUR PROCESSEUR RISC-V (RV32I)</h3>
+                            <p class="entry-meta">C# / .NET 10 | Architecture Bas Niveau</p>
+                            <p>Développement d'un émulateur 32 bits complet : décodeur binaire, désassembleur (formats R, I, S, SB, U, UJ), simulation des registres, de l'UAL et de la mémoire RAM avec tests unitaires.</p>
+                        </div>
+
+                        <div class="entry">
+                            <h3 class="entry-title">PLATEFORME DE RENDEZ-VOUS EN LIGNE</h3>
+                            <p class="entry-meta">Java / Jakarta EE, PostgreSQL | Architecture MVC</p>
+                            <p>Conception d'un framework web multi-utilisateurs générique piloté par paramètres métiers (gestion de capacité, créneaux dynamiques, persistance JPA/Hibernate).</p>
+                        </div>
+
+                        <div class="entry">
+                            <h3 class="entry-title">ECO-LOGICA (SAÉ S3)</h3>
+                            <p class="entry-meta">Java EE, PostgreSQL, JWT | API REST</p>
+                            <p>Architecture REST complète pour la gestion de centres de tri. Sécurisation par token JWT, gestion des rôles et support multi-format JSON/XML.</p>
+                        </div>
+
+                        <div class="portfolio-cta">
+                            <span class="has-prompt">TOUS MES PROJETS SUR : <a href="https://lucascouraudon.fr/projets.html" target="_blank" rel="noopener noreferrer" class="cv-link highlight">lucascouraudon.fr/projets.html</a></span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- COLONNE DROITE -->
+            <div class="col">
+                <section class="terminal" aria-labelledby="sec-competences">
+                    <div class="terminal-bar">
+                        <span class="dot violet"></span><span class="dot"></span><span class="dot"></span>
+                        <h2 id="sec-competences" class="terminal-title">COMPÉTENCES TECHNIQUES <span class="file-tag">// stack.cfg</span></h2>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="stack-group">
+                            <h3 class="stack-label">Langages &amp; Frameworks</h3>
+                            <ul class="tags">
+                                <li class="tag">Java / Jakarta EE</li>
+                                <li class="tag">C# / .NET 10</li>
+                                <li class="tag">C / RISC-V</li>
+                                <li class="tag">TypeScript</li>
+                                <li class="tag">JavaScript</li>
+                                <li class="tag">Python</li>
+                                <li class="tag">Kotlin (Android)</li>
+                                <li class="tag">HTML5 / CSS3</li>
+                            </ul>
+                        </div>
+
+                        <div class="stack-group">
+                            <h3 class="stack-label">Bases de données &amp; Outils</h3>
+                            <ul class="tags">
+                                <li class="tag">PostgreSQL</li>
+                                <li class="tag">SQL</li>
+                                <li class="tag">MongoDB</li>
+                                <li class="tag">Git / GitLab CI</li>
+                                <li class="tag">Vite</li>
+                                <li class="tag">Linux (Debian)</li>
+                                <li class="tag">IntelliJ IDEA</li>
+                                <li class="tag">VS Code</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="terminal" aria-labelledby="sec-formation">
+                    <div class="terminal-bar">
+                        <span class="dot violet"></span><span class="dot"></span><span class="dot"></span>
+                        <h2 id="sec-formation" class="terminal-title">FORMATION &amp; DIPLÔMES <span class="file-tag">// education.env</span></h2>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="entry">
+                            <h3 class="entry-title">BUT INFORMATIQUE — 3ÈME ANNÉE</h3>
+                            <p class="entry-meta">IUT de Lille | 2024 – 2027 (Parcours A)</p>
+                            <p>Réalisation d'applications : conception, développement, validation et architecture logicielle.</p>
+                        </div>
+
+                        <div class="entry">
+                            <h3 class="entry-title">DUT INFORMATIQUE</h3>
+                            <p class="entry-meta">IUT de Lille | Diplôme obtenu (2026)</p>
+                        </div>
+
+                        <div class="entry">
+                            <h3 class="entry-title">BAC GÉNÉRAL</h3>
+                            <p class="entry-meta">Lycée Pablo Neruda | 2024</p>
+                            <p>Mention Bien &amp; Section Européenne. Spécialités Mathématiques / NSI.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="terminal" aria-labelledby="sec-langues">
+                    <div class="terminal-bar">
+                        <span class="dot violet"></span><span class="dot"></span><span class="dot"></span>
+                        <h2 id="sec-langues" class="terminal-title">LANGUES <span class="file-tag">// langues.cfg</span></h2>
+                    </div>
+                    <div class="terminal-body">
+                        <p class="has-prompt"><span class="highlight">ANGLAIS : Niveau B2 certifié</span> (Cambridge English Certificate).</p>
+                        <p class="mt-xs">Pratique quotidienne en contexte professionnel durant 3 mois en Grèce.</p>
+                    </div>
+                </section>
+
+                <section class="terminal grow" aria-labelledby="sec-softskills">
+                    <div class="terminal-bar">
+                        <span class="dot violet"></span><span class="dot"></span><span class="dot"></span>
+                        <h2 id="sec-softskills" class="terminal-title">SAVOIR-ÊTRE <span class="file-tag">// soft_skills.sh</span></h2>
+                    </div>
+                    <div class="terminal-body">
+                        <ul class="skill-list">
+                            <li class="has-prompt">Organisé &amp; Rigoureux</li>
+                            <li class="has-prompt">Autonome</li>
+                            <li class="has-prompt">Capacité d'adaptation</li>
+                            <li class="has-prompt">Esprit d'équipe</li>
+                            <li class="has-prompt">Curieux &amp; Volontaire</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </article>
+</main>
+
+<footer class="pied-page-minimal">
+    <div class="liens-externes-footer">
+        <a href="https://www.linkedin.com/in/lucas-couraudon-b217b035a/" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-linkedin"></i> LINKEDIN
+        </a>
+        <a href="mailto:contact@lucascouraudon.fr">
+            <i class="fas fa-envelope"></i> EMAIL
+        </a>
+        <a href="cv.html">
+            <i class="fas fa-file-alt"></i> CV EN LIGNE
+        </a>
+    </div>
+
+    <div class="footer-legal">
+        <span>© <span id="currentYear">2026</span> Lucas Couraudon — Tous droits réservés</span>
+        <span class="separateur-legal" aria-hidden="true">•</span>
+        <button type="button" class="lien-mentions-legales" data-open-legal>
+            Mentions légales
+        </button>
+    </div>
+</footer>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

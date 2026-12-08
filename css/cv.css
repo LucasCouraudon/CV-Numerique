@@ -1,0 +1,535 @@
+/* --- CONTENEUR PAGE CV --- */
+.section-cv {
+    min-height: 100vh;
+    padding: 120px 20px 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    background: radial-gradient(ellipse at 50% 10%, rgba(109, 40, 217, 0.14) 0%, var(--c1-fond) 55%);
+}
+
+/* --- BARRE D'ACTIONS (SWITCH ENCRE + BOUTON TÉLÉCHARGER) --- */
+.cv-actions-bar {
+    width: 100%;
+    max-width: 210mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 14px 20px;
+    background: #111520;
+    border: 1px solid var(--c2-bordure);
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.switch-encre {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.switch-encre input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.switch-slider {
+    position: relative;
+    width: 46px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--c2-bordure);
+    border-radius: 999px;
+    transition: background 0.25s ease, border-color 0.25s ease;
+    flex-shrink: 0;
+}
+
+.switch-slider::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--c2-neutre-texte);
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.switch-encre input:checked + .switch-slider {
+    background: var(--c3-accent-violet);
+    border-color: var(--c3-accent-violet);
+}
+
+.switch-encre input:checked + .switch-slider::before {
+    transform: translateX(22px);
+    background: #ffffff;
+}
+
+.switch-encre input:focus-visible + .switch-slider {
+    outline: 2px solid var(--c3-accent-violet-doux);
+    outline-offset: 2px;
+}
+
+.switch-label {
+    font-family: var(--police-technique);
+    font-size: 0.8rem;
+    color: var(--c2-neutre-texte);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.switch-label i {
+    color: var(--c3-accent-violet);
+}
+
+.bouton-telecharger-cv {
+    font-family: var(--police-titre);
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    color: #ffffff;
+    background: var(--c3-accent-violet);
+    border: 1px solid var(--c3-accent-violet);
+    border-radius: 6px;
+    padding: 10px 22px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.25s ease;
+}
+
+.bouton-telecharger-cv:hover {
+    background: #7c3aed;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.35);
+}
+
+/* --- FEUILLE A4 : THÈME SOMBRE PORTFOLIO (PAR DÉFAUT) --- */
+.page-a4 {
+    --cv-bg: radial-gradient(ellipse at 50% 0%, #151029 0%, #0a0d14 48%);
+    --cv-card: #111520;
+    --cv-bar: #181d2b;
+    --cv-border: rgba(255, 255, 255, 0.12);
+    --cv-divider: rgba(255, 255, 255, 0.08);
+    --cv-text: #f3f4f6;
+    --cv-muted: #9ca3af;
+    --cv-accent: #8b5cf6;
+    --cv-accent-soft: #c4b5fd;
+    --cv-tag-bg: rgba(255, 255, 255, 0.04);
+
+    width: 210mm;
+    min-height: 297mm;
+    background: var(--cv-bg);
+    color: var(--cv-text);
+    padding: 10.5mm 13mm;
+    border-radius: 8px;
+    border: 1px solid var(--cv-border);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* --- FEUILLE A4 : MODE ÉCONOMIE D'ENCRE (FOND BLANC) --- */
+.page-a4.theme-clair {
+    --cv-bg: #ffffff;
+    --cv-card: #f8fafc;
+    --cv-bar: #eef2ff;
+    --cv-border: #cbd5e1;
+    --cv-divider: #e2e8f0;
+    --cv-text: #0f172a;
+    --cv-muted: #334155;
+    --cv-accent: #6d28d9;
+    --cv-accent-soft: #5b21b6;
+    --cv-tag-bg: #ffffff;
+}
+
+/* --- EN-TÊTE CV --- */
+.cv-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: var(--cv-card);
+    border: 1px solid var(--cv-accent);
+    border-radius: 8px;
+    padding: 13px 18px;
+}
+
+.avatar-ring {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    border: 2.5px solid var(--cv-accent);
+    overflow: hidden;
+    flex-shrink: 0;
+    background: var(--cv-bar);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-ring img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.header-info {
+    flex: 1;
+}
+
+.header-info h1 {
+    font-family: var(--police-titre);
+    font-size: 25.5pt;
+    letter-spacing: 0.8px;
+    line-height: 1.05;
+    color: var(--cv-text);
+}
+
+.header-role {
+    font-family: var(--police-technique);
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: var(--cv-accent-soft);
+    margin-top: 4px;
+    letter-spacing: 0.2px;
+}
+
+.header-contact {
+    font-family: var(--police-technique);
+    font-size: 7pt;
+    color: var(--cv-muted);
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.header-contact strong {
+    color: var(--cv-text);
+    font-weight: 600;
+}
+
+/* --- LIENS CLIQUABLES DANS LE CV & LE PDF --- */
+.cv-link {
+    color: var(--cv-accent-soft);
+    text-decoration: underline;
+    text-decoration-color: var(--cv-accent);
+    text-underline-offset: 2px;
+    font-weight: 600;
+}
+
+.cv-link:hover {
+    color: var(--cv-text);
+}
+
+/* --- GRILLE 2 COLONNES --- */
+.cv-grid {
+    display: grid;
+    grid-template-columns: 1.46fr 1fr;
+    gap: 11px;
+    flex: 1;
+}
+
+.col {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+/* --- CARTES TERMINAUX --- */
+.terminal {
+    background: var(--cv-card);
+    border: 1px solid var(--cv-border);
+    border-radius: 7px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.terminal.grow {
+    flex: 1;
+}
+
+.terminal-bar {
+    background: var(--cv-bar);
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--cv-border);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cv-muted);
+    opacity: 0.35;
+    flex-shrink: 0;
+}
+
+.dot.violet {
+    background: var(--cv-accent);
+    opacity: 1;
+}
+
+.terminal-title {
+    font-family: var(--police-technique);
+    font-size: 7.1pt;
+    font-weight: 700;
+    color: var(--cv-text);
+    margin-left: 5px;
+    letter-spacing: 0.15px;
+    white-space: nowrap;
+}
+
+.file-tag {
+    font-weight: 400;
+    color: var(--cv-accent-soft);
+}
+
+.terminal-body {
+    padding: 10px 14px;
+    font-size: 8.1pt;
+    line-height: 1.45;
+    color: var(--cv-muted);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.terminal.grow .terminal-body {
+    flex: 1;
+}
+
+/* Chevron décoratif purement visuel (n'altère pas le texte extrait par les ATS) */
+.has-prompt::before {
+    content: '> ';
+    font-family: var(--police-technique);
+    color: var(--cv-accent);
+    font-weight: 700;
+}
+
+.highlight {
+    color: var(--cv-text);
+    font-weight: 600;
+}
+
+.mt-xs {
+    margin-top: 5px;
+}
+
+/* --- ENTRÉES --- */
+.entry {
+    margin-bottom: 9px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--cv-divider);
+}
+
+.entry:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.entry-title {
+    font-family: var(--police-corps);
+    font-size: 8.4pt;
+    font-weight: 700;
+    color: var(--cv-text);
+    letter-spacing: 0.1px;
+}
+
+.entry-meta {
+    font-family: var(--police-technique);
+    font-size: 7.1pt;
+    font-weight: 600;
+    color: var(--cv-accent-soft);
+    margin: 2px 0 3px;
+}
+
+.portfolio-cta {
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px dashed var(--cv-accent);
+    font-family: var(--police-technique);
+    font-size: 7pt;
+    white-space: nowrap;
+    color: var(--cv-text);
+}
+
+/* --- TAGS TECHNIQUES --- */
+.stack-group {
+    margin-bottom: 10px;
+}
+
+.stack-group:last-child {
+    margin-bottom: 0;
+}
+
+.stack-label {
+    font-family: var(--police-technique);
+    font-size: 7.1pt;
+    font-weight: 600;
+    color: var(--cv-accent-soft);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    letter-spacing: 0.3px;
+}
+
+.tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5.5px;
+}
+
+.tag {
+    font-family: var(--police-technique);
+    font-size: 7pt;
+    color: var(--cv-text);
+    background: var(--cv-tag-bg);
+    border: 1px solid var(--cv-border);
+    border-radius: 4px;
+    padding: 2.5px 6.5px;
+}
+
+/* --- SOFT SKILLS --- */
+.skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 8.1pt;
+    color: var(--cv-text);
+}
+
+/* --- RESPONSIVE ÉCRAN UNIQUEMENT --- */
+@media screen and (max-width: 850px) {
+    .section-cv {
+        padding: 95px 12px 60px;
+    }
+
+    .cv-actions-bar {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .switch-encre,
+    .bouton-telecharger-cv {
+        justify-content: center;
+    }
+
+    .page-a4 {
+        width: 100%;
+        min-height: auto;
+        padding: 16px;
+    }
+
+    .cv-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .header-contact {
+        justify-content: center;
+    }
+
+    .cv-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- RENDU IMPRESSION / EXPORT PDF A4 PLEINE PAGE --- */
+@page {
+    size: A4 portrait;
+    margin: 0;
+}
+
+@media print {
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    html,
+    body {
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        background: #0a0d14 !important;
+    }
+
+    body.cv-theme-clair {
+        background: #ffffff !important;
+    }
+
+    .barre-navigation,
+    .cv-actions-bar,
+    .pied-page-minimal,
+    .legal-modal {
+        display: none !important;
+    }
+
+    .section-cv {
+        display: block !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        min-height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: none !important;
+    }
+
+    .page-a4 {
+        width: 210mm !important;
+        height: 297mm !important;
+        min-height: 297mm !important;
+        max-height: 297mm !important;
+        margin: 0 !important;
+        padding: 10.5mm 13mm !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        gap: 11px !important;
+        overflow: hidden !important;
+    }
+
+    .cv-header {
+        flex-direction: row !important;
+        text-align: left !important;
+    }
+
+    .header-contact {
+        justify-content: flex-start !important;
+    }
+
+    .cv-grid {
+        grid-template-columns: 1.46fr 1fr !important;
+        gap: 11px !important;
+    }
+
+    .col {
+        gap: 11px !important;
+    }
+
+    a[href]::after {
+        content: none !important;
+    }
+}

@@ -5,6 +5,7 @@ import { LegalModalController } from './ui/LegalModalController';
 import { ProjectCardRenderer } from './ui/ProjectCardRenderer';
 import { ProjectModalController } from './ui/ProjectModalController';
 import { StormLightningController } from './ui/StormLightningController';
+import { CvPageController } from './ui/CvPageController';
 
 /**
  * COMPOSITION ROOT (DIP)
@@ -15,17 +16,20 @@ class PortfolioApplication {
   private readonly cardRenderer: ProjectCardRenderer;
   private readonly legalModalController: LegalModalController;
   private readonly stormController: StormLightningController;
+  private readonly cvPageController : CvPageController;
 
   constructor() {
     this.filterService = new ProjectFilterService(PROJECTS_DATA);
     this.cardRenderer = new ProjectCardRenderer();
     this.legalModalController = new LegalModalController();
     this.stormController = new StormLightningController();
+    this.cvPageController = new CvPageController();
   }
 
   public init(): void {
     this.legalModalController.init();
     this.stormController.init();
+    this.cvPageController.init();
     this.initFeaturedProjects();
     this.initProjectsExplorer();
   }
