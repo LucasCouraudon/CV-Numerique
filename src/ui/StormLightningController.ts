@@ -59,7 +59,7 @@ export class StormLightningController {
     const height = Math.max(rect.height, window.innerHeight, 500);
 
     const startX = this.randomBetween(width * 0.12, width * 0.88);
-    const startY = this.randomBetween(height * 0.03, height * 0.15);
+    const startY = 0;
     const endX = startX + this.randomBetween(-width * 0.16, width * 0.16);
     const endY = this.randomBetween(height * 0.6, height * 0.92);
 
